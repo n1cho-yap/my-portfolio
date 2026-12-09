@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Angel Fried Rice (天使炒飯) - Centered & Mobile-First Layout
+   ========================================================================== */
+
+:root {
+    --primary-color: #F2994A;      /* Warm Amber Gold */
+    --secondary-color: #E63946;    /* Chili Red Accent */
+    --bg-color: #FAF9F6;           /* Off-White / Cream */
+    --card-bg: #FFFFFF;            /* Pure White Cards */
+    --text-color: #2B2D42;          /* Dark Charcoal Text */
+    --text-muted: #6C757D;         /* Muted Gray Text */
+    --accent-green: #2A9D8F;       /* Fresh Leaf Green Accent */
+    --border-color: #E9ECEF;       /* Light Border Gray */
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    --font-heading: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-tagline: "Fredoka", "Bebas Neue", "Noto Sans TC", sans-serif;
+    
+    --min-touch-target: 48px;
+    --max-container-width: 600px;  /* Centered container max width */
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Centered Body Layout Wrapper */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Mobile Navigation (Centered Layout)
+   -------------------------------------------------------------------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    max-width: var(--max-container-width);
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    border-bottom: 2px solid var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    min-height: 64px;
+}
+
+.brand {
+    text-align: left;
+}
+
+.brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 1.2;
+}
+
+.brand .tagline {
+    font-family: var(--font-tagline);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 2px;
+}
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--min-touch-target);
+    min-height: var(--min-touch-target);
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-toggle:focus, .menu-toggle:active {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #FFF3E0;
+}
+
+header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-bg);
+    border-bottom: 3px solid var(--primary-color);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+header nav.active {
+    display: block;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+header nav li {
+    border-bottom: 1px solid var(--border-color);
+}
+
+header nav li:last-child {
+    border-bottom: none;
+}
+
+header nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--min-touch-target);
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header nav a:hover, header nav a:active {
+    background-color: #FFF8E1;
+    color: var(--secondary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Main Centered Container
+   -------------------------------------------------------------------------- */
+main {
+    width: 100%;
+    max-width: var(--max-container-width);
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+section {
+    width: 100%;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    text-align: center; /* Centered content formatting */
+}
+
+section h2 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+section h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin: 12px 0 6px 0;
+    text-align: center;
+}
+
+section p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Figure & Image Captions Centered */
+.site-photo {
+    margin: 16px 0;
+    text-align: center;
+}
+
+.site-photo figcaption {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Section Specific Styles (Centered)
+   -------------------------------------------------------------------------- */
+
+/* Section 1: Hero */
+#section1 {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E1 100%);
+}
+
+#section1 h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 4px;
+}
+
+#section1 p {
+    font-family: var(--font-tagline);
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+}
+
+/* Section 2: About Us */
+#section2 article {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+#section2 article:last-of-type {
+    border-bottom: none;
+}
+
+/* Section 3: Menu Cards Centered */
+#section3 ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#section3 li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--min-touch-target);
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Section 4: Space & Events */
+#section4 > div {
+    margin-bottom: 24px;
+    background-color: var(--bg-color);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+#section4 > div:last-child {
+    margin-bottom: 0;
+}
+
+/* Section 5: Location & Map Placeholder */
+.location-info p {
+    word-break: break-word;
+    text-align: center;
+}
+
+.map-container {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.map-placeholder {
+    width: 100%;
+    min-height: 220px;
+    background-color: #F4F4F5;
+    border: 2px dashed #CCCCCC;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.map-placeholder .map-icon {
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.map-placeholder .map-text {
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.map-placeholder .map-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Section 6: FAQ Accordion Centered Header */
+.faq-note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.faq-accordion dt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--min-touch-target);
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    text-align: left;
+}
+
+.faq-accordion dt::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-left: 8px;
+}
+
+.faq-accordion dt.active {
+    background-color: #FFF3E0;
+    border-color: var(--primary-color);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.faq-accordion dt.active::after {
+    content: "－";
+    color: var(--secondary-color);
+}
+
+.faq-accordion dd {
+    display: none;
+    background-color: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   Footer & Floating Back-to-Top
+   -------------------------------------------------------------------------- */
+footer {
+    width: 100%;
+    max-width: var(--max-container-width);
+    margin: 24px auto 0 auto;
+    background-color: var(--text-color);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.85rem;
+    border-radius: 12px 12px 0 0;
+}
+
+footer p {
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    width: var(--min-touch-target);
+    height: var(--min-touch-target);
+    min-width: var(--min-touch-target);
+    min-height: var(--min-touch-target);
+    background-color: var(--secondary-color);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:active {
+    transform: scale(0.92);
+}
